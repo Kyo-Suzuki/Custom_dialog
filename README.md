@@ -70,18 +70,32 @@ else:
     print("キャンセルされました")
 ```
 
-### 5. ファイル/フォルダ選択ダイアログ (独自機能)
-「ファイルを指定」か「フォルダを指定」かを選択させる特別なダイアログです。
+### 5. 汎用選択ダイアログ (Select)
+任意のボタン名と、クリック時に返されるIDを自由に設定できるダイアログです。
+「独自の複数選択肢」が必要な場合に使用します。
+
 ```python
-from custom_dialog import CustomMessageBox, FileOrFolderDialog
+from custom_dialog import QMessageBox
 
-result = CustomMessageBox.file_or_folder(None, "選択", "どちらを指定しますか？")
+# ボタン構成を (ID, ラベル) のリストで定義
+buttons = [
+    (10, "A"),
+    (20, "B")
+]
 
-if result == FileOrFolderDialog.FILE:
-    print("ファイルが選択されました")
-elif result == FileOrFolderDialog.FOLDER:
-    print("フォルダが選択されました")
+# ダイアログを表示（キャンセルボタンも設定可能）
+result = QMessageBox.select(
+    None, 
+    "選択", 
+    "どちらを指定しますか？", 
+    buttons=buttons, 
+    cancel_button=(0, "キャンセル")
+)
+
+if result == 10:
+    print("Aが選択されました")
+elif result == 20:
+    print("Bが選択されました")
+else:
+    print("キャンセルされました (または閉じられました)")
 ```
-
-## ライセンス
-自由にご利用・改変いただけます。
