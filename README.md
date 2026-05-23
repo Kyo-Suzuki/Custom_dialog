@@ -44,24 +44,33 @@ from custom_dialog import QMessageBox
 ## 使い方
 
 ### 1. 情報通知 (Information)
+・**説明**: 通知用のダイアログを表示します。
+
+・**引数**: `parent` 親ウィジェット, `title` タイトル, `message` メッセージ
 ```python
 QMessageBox.information(None, "通知", "処理が正常に完了しました。")
 ```
 
 ### 2. 警告 (Warning)
-背景が薄赤色になり、警告を強調します。
+・**説明**: 背景が薄赤色の警告ダイアログを表示します。
+
+・**引数**: `parent` 親ウィジェット, `title` タイトル, `message` メッセージ
 ```python
 QMessageBox.warning(None, "警告", "設定ファイルが見つかりません。")
 ```
 
 ### 3. エラー (Critical)
-重大なエラーを通知する際に使用します（薄赤色テーマ）。
+・**説明**: エラー通知用のダイアログを表示します（薄赤色テーマ）。
+
+・**引数**: `parent` 親ウィジェット, `title` タイトル, `message` メッセージ
 ```python
 QMessageBox.critical(None, "エラー", "予期せぬエラーが発生しました。")
 ```
 
 ### 4. 確認ダイアログ (Question)
-「はい」「いいえ」の選択肢を表示します。
+・**説明**: 「はい」「いいえ」の選択肢を表示する確認ダイアログです。
+
+・**引数**: `parent` 親ウィジェット, `title` タイトル, `message` メッセージ
 ```python
 ans = QMessageBox.question(None, "確認", "データを保存しますか？")
 if ans == QMessageBox.Yes:
@@ -71,9 +80,9 @@ else:
 ```
 
 ### 5. 汎用選択ダイアログ (Select)
-任意のボタン名と、クリック時に返されるIDを自由に設定できるダイアログです。
-「独自の複数選択肢」が必要な場合に使用します。
+・**説明**: 任意のボタンを設定できるダイアログです。
 
+・**引数**: `parent` 親ウィジェット, `title` タイトル, `message` メッセージ, `buttons` ボタンリスト, `cancel_button` キャンセルボタン(オプション)
 ```python
 from custom_dialog import QMessageBox
 
@@ -83,7 +92,7 @@ buttons = [
     (20, "B")
 ]
 
-# ダイアログを表示（キャンセルボタンも設定可能）
+# ダイアログを表示
 result = QMessageBox.select(
     None, 
     "選択", 
