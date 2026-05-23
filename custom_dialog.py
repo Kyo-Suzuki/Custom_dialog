@@ -323,25 +323,3 @@ class CustomSelectDialog(QDialog):
 
 
 QMessageBox = CustomMessageBox
-
-# --- 単体での起動テスト用デモブロック ---
-if __name__ == "__main__":
-    app = QApplication(sys.argv)
-
-    QMessageBox.information(None, "通知", "情報ダイアログの表示テストです")
-
-    ans = QMessageBox.question(None, "確認", "続行しますか")
-    if ans == QMessageBox.Yes:
-        selected = QMessageBox.select(
-            None,
-            "選択",
-            "処理内容を選んでください",
-            buttons=[
-                (10, "実行"),
-                (20, "確認のみ"),
-            ],
-            cancel_button=(0, "キャンセル"),
-        )
-        QMessageBox.information(None, "結果", f"戻り値: {selected}")
-    else:
-        QMessageBox.critical(None, "終了", "処理を中止しました")
