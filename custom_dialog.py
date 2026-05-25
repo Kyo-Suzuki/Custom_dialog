@@ -173,6 +173,23 @@ class CustomMessageBox(QDialog):
         self.pos_anim.start()
 
     @staticmethod
+    def warmup():
+        """
+        描画エンジンを事前に初期化する。
+        単なるインスタンス化だけでなく、画面外でレンダリングを強制することで、
+        スタイルシートの解析や影のエフェクトの計算を事前に完了させます。
+        """
+        if not QApplication.instance():
+            return
+        # 画面には出さない設定でインスタンス化
+        dlg = CustomMessageBox(None)
+        dlg.setAttribute(Qt.WA_DontShowOnScreen)
+        # 実際に描画プロセスを走らせるために、レンダリングを強制
+        # これにより、ユーザーが最初に呼び出す際の計算負荷をここで肩代わりします。
+        _ = dlg.grab()
+        dlg.deleteLater()
+
+    @staticmethod
     def information(parent, title, message):
         dlg = CustomMessageBox(parent, title, message, icon_type="info")
         dlg.exec()
