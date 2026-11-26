@@ -25,9 +25,10 @@ pip install PySide6
 
 ```python
 import sys
+from pathlib import Path
 
 # 共通ライブラリ(カスタムダイアログ)のパスを追加
-common_lib_path = r"[LOCAL_PATH]\02_DATA\41_Script_Projects\02_python\Custom_dialog"
+common_lib_path = str(Path(__file__).resolve().parent.parent / "Custom_dialog")
 if common_lib_path not in sys.path:
     sys.path.append(common_lib_path)
 
